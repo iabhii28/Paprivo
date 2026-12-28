@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Material 3 Light Palette */
+  --m3-bg: #F3F5FA;
+  --m3-surface: #FFFFFF;
+  --m3-surface-high: #E9EDF6;
+  --m3-surface-highest: #DDE3F0;
+  --m3-primary: #1E56C5;
+  --m3-on-primary: #FFFFFF;
+  --m3-primary-container: #DCE6FF;
+  --m3-on-primary-container: #0E2C6E;
+  --m3-on-surface: #14171F;
+  --m3-on-surface-variant: #535A6B;
+  --m3-outline: #CFD6E4;
+  --m3-outline-variant: #E6EAF3;
+  --m3-error: #C93636;
+  --m3-error-container: #FCE8E8;
+
+  /* Compatibility aliases for tool screens */
+  --paprivo-bg: var(--m3-bg);
+  --paprivo-surface: var(--m3-surface);
+  --paprivo-icon-container: var(--m3-surface-high);
+  --paprivo-primary: var(--m3-on-surface);
+  --paprivo-secondary: var(--m3-on-surface-variant);
+  --paprivo-border: var(--m3-outline-variant);
+
+  --paprivo-anim-duration: 300ms;
+  --m3-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --m3-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --safe-bottom: clamp(0px, env(safe-area-inset-bottom, 0px), 24px);
+}
+
+.dark {
+  /* Material 3 AMOLED Dark Palette */
+  --m3-bg: #000000;
+  --m3-surface: #111216;
+  --m3-surface-high: #1A1C22;
+  --m3-surface-highest: #252832;
+  --m3-primary: #A8C7FA;
+  --m3-on-primary: #062E6F;
+  --m3-primary-container: #1A3A70;
+  --m3-on-primary-container: #D3E3FD;
+  --m3-on-surface: #ECEEF4;
+  --m3-on-surface-variant: #9AA1B2;
+  --m3-outline: #2C303A;
+  --m3-outline-variant: #1C1E25;
+  --m3-error: #F28B82;
+  --m3-error-container: #3B1818;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--m3-bg);
+    color: var(--m3-on-surface);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--m3-primary);
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    accent-color: var(--m3-primary);
+  }
+}
+
+/* Creamy fluid screen transition that releases transform on finish so scrolling & sticky bars stay silky smooth */
+.paprivo-screen-enter {
+  animation: m3ScreenEnter var(--paprivo-anim-duration) var(--m3-spring) backwards;
+}
+
+@keyframes m3ScreenEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Silky iOS-like bottom drawer sheet */
+.m3-sheet-backdrop {
+  animation: m3FadeIn 240ms var(--m3-ease) both;
+}
+
+.m3-sheet-panel {
+  animation: m3SheetSlide 380ms var(--m3-spring) both;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes m3FadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes m3SheetSlide {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Fluid accordion drawer expand without layout jank */
+.m3-drawer-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--m3-spring);
+}
+
+.m3-drawer-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.m3-drawer-inner {
+  overflow: hidden;
+}
+
+/* No-animation preference */
+.paprivo-no-anim .paprivo-screen-enter,
+.paprivo-no-anim .m3-sheet-backdrop,
+.paprivo-no-anim .m3-sheet-panel {
+  animation: none !important;
+}
+
+.paprivo-no-anim *,
+.paprivo-no-anim *::before,
+.paprivo-no-anim *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+
+.pb-safe-bar {
+  padding-bottom: calc(16px + var(--safe-bottom));
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--m3-outline);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paprivo-screen-enter,
+  .m3-sheet-backdrop,
+  .m3-sheet-panel {
+    animation: none;
+  }
+  .m3-drawer-body {
+    transition: none;
+  }
+}

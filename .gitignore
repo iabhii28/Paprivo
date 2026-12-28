@@ -21,14 +21,9 @@ app/build/
 # OS
 .DS_Store
 
-# Web artifacts (since they are in root)
+# Web artifacts
 node_modules/
 dist/
 bun.lock
-index.html
-package.json
-tsconfig.json
-vite.config.ts
-metadata.json
 .env*
 !.env.example

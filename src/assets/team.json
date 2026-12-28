@@ -1,0 +1,22 @@
+{
+  "developer": {
+    "name": "Abhii",
+    "role": "Creator & Lead Developer",
+    "handle": "@iabhii28",
+    "avatar": "avatar_abhii_1798475293032.jpg"
+  },
+  "appContributors": [
+    {
+      "name": "Abhii",
+      "role": "Core Architecture & PDF Engine",
+      "handle": "@iabhii28",
+      "avatar": "avatar_abhii_1798475293032.jpg"
+    },
+    {
+      "name": "Swastik",
+      "role": "UI Design & Material 3 Experience",
+      "handle": "@swastik",
+      "avatar": "avatar_swastik_1798475294662.jpg"
+    }
+  ]
+}

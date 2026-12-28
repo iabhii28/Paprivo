@@ -1,0 +1,5 @@
+{
+  "name": "Paprivo",
+  "description": "Minimalist offline PDF utility suite for viewing, merging, splitting, compressing, creating, rotating, reordering, extracting, deleting, converting, and scanning PDF documents.",
+  "requestFramePermissions": ["camera"]
+}

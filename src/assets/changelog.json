@@ -1,0 +1,25 @@
+{
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "December 2026",
+      "title": "Material 3 Redesign & Speed Upgrade",
+      "items": [
+        "Complete Material 3 visual redesign with tonal surfaces and clean rounded card groups.",
+        "Rebuilt settings into hierarchical pages with Theme, Behaviour, PDF defaults, Data, Automations, Changelog, and About.",
+        "Added dedicated Contributors page with expandable App Contributors drawer.",
+        "Added smooth GPU-composited spring animations and bottom-sheet drawers across the app."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "Initial Release",
+      "title": "Offline PDF Toolkit Launch",
+      "items": [
+        "Added core PDF tools: Merge, Split, Compress, Extract, Delete, Reorder, Protect, Unlock, and Viewer.",
+        "Added Convert tools for Image to PDF, Text to PDF, PDF to Image, and PDF to Text.",
+        "100% client-side offline processing with local IndexedDB document storage."
+      ]
+    }
+  ]
+}

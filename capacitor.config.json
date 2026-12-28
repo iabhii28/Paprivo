@@ -1,0 +1,15 @@
+{
+  "appId": "com.abhii.paprivo",
+  "appName": "Paprivo",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#F3F5FA"
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#F3F5FA"
+    }
+  }
+}
